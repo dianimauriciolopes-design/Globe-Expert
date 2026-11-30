@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Globe Expert – Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top">
+  <h1>Globe <span>Expert</span></h1>
+  <button class="chip hidden" id="who"></button>
+  <button class="chip hidden" id="boardBtn">Classement</button>
+  <button class="chip hidden" id="logout">Déconnexion</button>
+</header>
+<main>
+
+<section id="login" class="card">
+  <h2>Prouve que tu connais le monde</h2>
+  <p class="lead">194 pays, leurs drapeaux et leurs capitales. Crée ton profil pour garder ton score total et tes records.</p>
+  <form id="loginForm">
+    <label class="f" for="pseudo">Pseudo</label>
+    <input class="t" id="pseudo" maxlength="20" autocomplete="username" required>
+    <label class="f" for="pin">Code PIN (4 chiffres)</label>
+    <input class="t" id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required>
+    <div class="err" id="loginErr"></div>
+    <div class="row"><button class="btn" type="submit">Se connecter ou créer le profil</button><button class="btn ghost" type="button" id="guest">Jouer en invité</button></div>
+  </form>
+  <p class="note">Les profils sont enregistrés dans ce navigateur uniquement.</p>
+</section>
+
+<section id="menu" class="card hidden">
+  <h2>Nouvelle partie</h2>
+  <p class="lead">Choisis ton défi. Plus c'est dur, plus ça rapporte.</p>
+  <label class="f">Type de question</label><div class="seg" data-k="mode"></div>
+  <label class="f">Réponse</label><div class="seg" data-k="fmt"></div>
+  <label class="f">Difficulté</label><div class="seg" data-k="diff"></div>
+  <label class="f">Format</label><div class="seg" data-k="len"></div>
+  <label class="f">Région</label><div class="seg" data-k="reg"></div>
+  <div class="rec"><span id="recLabel">Ton record pour ce défi</span><b id="recVal">–</b></div>
+  <button class="btn big" id="start">Jouer</button>
+  <p class="note" id="diffNote"></p>
+</section>
+
+<section id="game" class="hidden">
+  <div class="hud">
+    <div><small id="progLabel">Question</small><span class="num" id="prog">1/20</span></div>
+    <div><small>Score</small><span class="num" id="score">0</span></div>
+    <div><small>Série</small><span class="num" id="streak">0</span></div>
+  </div>
+  <div class="timer"><i id="bar"></i></div>
+  <div class="card">
+    <p class="ask" id="ask"></p>
+    <div class="prompt" id="prompt"></div>
+    <div id="zone"></div>
+    <div id="fb"></div>
+  </div>
+  <div class="row"><button class="btn ghost" id="quit">Abandonner</button></div>
+</section>
+
+<section id="end" class="card hidden">
+  <p class="ask" style="text-align:left" id="endCfg"></p>
+  <div class="big-score" id="endScore">0</div>
+  <div id="endRec"></div>
+  <div class="stats" id="endStats"></div>
+  <div class="row"><button class="btn big" id="again">Rejouer</button></div>
+  <div class="row"><button class="btn ghost" id="toMenu">Changer de défi</button></div>
+  <h3 style="margin-top:28px">À revoir</h3>
+  <ul class="miss" id="miss"></ul>
+</section>
+
+<section id="board" class="card hidden">
+  <h2>Classement</h2>
+  <p class="lead">Points cumulés par profil sur ce navigateur.</p>
+  <table><thead><tr><th>#</th><th>Joueur</th><th class="r">Parties</th><th class="r">Meilleure série</th><th class="r">Points</th></tr></thead><tbody id="boardBody"></tbody></table>
+  <h3 style="margin-top:28px">Tes records</h3>
+  <table><thead><tr><th>Défi</th><th class="r">Record</th></tr></thead><tbody id="myRecs"></tbody></table>
+  <div class="row"><button class="btn" id="boardBack">Retour</button></div>
+</section>
+
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
