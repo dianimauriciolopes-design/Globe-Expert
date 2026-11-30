@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "esbuild tests/game.test.ts --bundle --format=esm --platform=node --outfile=.tmp/test.mjs --log-level=error && node .tmp/test.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.25.0",
     "typescript": "~5.6.3",
     "vite": "^6.0.0"
   }

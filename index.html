@@ -3,36 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Globe Expert – Quiz</title>
+<meta name="description" content="Quiz de géographie exigeant : drapeaux, capitales et continents des 194 pays, défi du jour et atlas de progression.">
+<meta name="theme-color" content="#060f18">
+<title>Globe Expert – Quiz de géographie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<div class="graticule" aria-hidden="true"></div>
+
 <header class="top">
-  <h1>Globe <span>Expert</span></h1>
-  <button class="chip hidden" id="who"></button>
-  <button class="chip hidden" id="boardBtn">Classement</button>
-  <button class="chip hidden" id="logout">Déconnexion</button>
+  <a class="brand" href="#" id="brand">Globe <span>Expert</span></a>
+  <nav class="nav hidden" id="nav">
+    <button class="chip" id="navHome">Accueil</button>
+    <button class="chip" id="navAtlas">Atlas</button>
+    <button class="chip" id="navBoard">Profil</button>
+  </nav>
+  <div class="tools">
+    <button class="icon" id="themeBtn" title="Thème" aria-label="Changer de thème">◐</button>
+    <button class="icon" id="soundBtn" title="Son" aria-label="Activer ou couper le son">♪</button>
+    <button class="chip ghost hidden" id="logout">Quitter</button>
+  </div>
 </header>
+
 <main>
 
-<section id="login" class="card">
+<!-- ───────────── connexion ───────────── -->
+<section id="login" class="card hidden">
+  <p class="kicker">194 pays · 6 continents · 0 excuse</p>
   <h2>Prouve que tu connais le monde</h2>
-  <p class="lead">194 pays, leurs drapeaux et leurs capitales. Crée ton profil pour garder ton score total et tes records.</p>
+  <p class="lead">Drapeaux, capitales, continents, superficies. Crée ton profil pour garder tes points, tes records et ta progression pays par pays.</p>
   <form id="loginForm">
     <label class="f" for="pseudo">Pseudo</label>
     <input class="t" id="pseudo" maxlength="20" autocomplete="username" required>
     <label class="f" for="pin">Code PIN (4 chiffres)</label>
     <input class="t" id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required>
     <div class="err" id="loginErr"></div>
-    <div class="row"><button class="btn" type="submit">Se connecter ou créer le profil</button><button class="btn ghost" type="button" id="guest">Jouer en invité</button></div>
+    <div class="row">
+      <button class="btn big" type="submit">Se connecter ou créer le profil</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" type="button" id="guest">Jouer en invité</button>
+      <button class="btn ghost" type="button" id="importBtn">Importer un profil</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
   </form>
-  <p class="note">Les profils sont enregistrés dans ce navigateur uniquement.</p>
+  <p class="note">Les profils vivent dans ce navigateur. Exporte le tien depuis l'onglet Profil pour le transporter ailleurs.</p>
 </section>
 
+<!-- ───────────── accueil ───────────── -->
+<section id="hub" class="hidden">
+  <div class="hello">
+    <div>
+      <p class="kicker" id="helloKicker">Bon retour</p>
+      <h2 id="helloName">Joueur</h2>
+    </div>
+    <div class="hstats" id="hubStats"></div>
+  </div>
+
+  <div class="tiles">
+    <button class="tile accent" id="tileDaily">
+      <span class="tile-top"><span class="glyph">◎</span><span class="tag" id="dailyTag">Aujourd'hui</span></span>
+      <b>Défi du jour</b>
+      <span>20 questions identiques pour tout le monde. Une tentative, un résultat à partager.</span>
+      <span class="tile-foot" id="dailyFoot">—</span>
+    </button>
+    <button class="tile" id="tileFree">
+      <span class="tile-top"><span class="glyph">▶</span><span class="tag" id="freeTag">Libre</span></span>
+      <b>Partie libre</b>
+      <span>Ton format, ta difficulté, ton continent. Série de 20, survie ou tour du monde.</span>
+      <span class="tile-foot" id="freeFoot">—</span>
+    </button>
+    <button class="tile" id="tileTrain">
+      <span class="tile-top"><span class="glyph">✦</span><span class="tag">Sans chrono</span></span>
+      <b>Entraînement ciblé</b>
+      <span>15 pays choisis parmi ceux que tu rates le plus. Pas de montre, pas de points.</span>
+      <span class="tile-foot" id="trainFoot">—</span>
+    </button>
+    <button class="tile" id="tileDuel">
+      <span class="tile-top"><span class="glyph">⚖</span><span class="tag">Duel</span></span>
+      <b>Plus grand, plus peuplé</b>
+      <span>Deux pays s'affrontent, tu désignes le vainqueur. 10 secondes par duel.</span>
+      <span class="tile-foot" id="duelFoot">—</span>
+    </button>
+  </div>
+
+  <div class="strip" id="badgeStrip"></div>
+</section>
+
+<!-- ───────────── réglages partie libre ───────────── -->
 <section id="menu" class="card hidden">
-  <h2>Nouvelle partie</h2>
-  <p class="lead">Choisis ton défi. Plus c'est dur, plus ça rapporte.</p>
+  <p class="kicker">Partie libre</p>
+  <h2>Choisis ton défi</h2>
+  <p class="lead">Plus c'est dur, plus ça rapporte.</p>
   <label class="f">Type de question</label><div class="seg" data-k="mode"></div>
   <label class="f">Réponse</label><div class="seg" data-k="fmt"></div>
   <label class="f">Difficulté</label><div class="seg" data-k="diff"></div>
@@ -41,45 +105,102 @@
   <div class="rec"><span id="recLabel">Ton record pour ce défi</span><b id="recVal">–</b></div>
   <button class="btn big" id="start">Jouer</button>
   <p class="note" id="diffNote"></p>
+  <div class="row"><button class="btn ghost" id="menuBack">Retour</button></div>
 </section>
 
+<!-- ───────────── partie ───────────── -->
 <section id="game" class="hidden">
   <div class="hud">
     <div><small id="progLabel">Question</small><span class="num" id="prog">1/20</span></div>
     <div><small>Score</small><span class="num" id="score">0</span></div>
     <div><small>Série</small><span class="num" id="streak">0</span></div>
   </div>
-  <div class="timer"><i id="bar"></i></div>
-  <div class="card">
+  <div class="timer" id="timerWrap"><i id="bar"></i></div>
+  <div class="card play">
     <p class="ask" id="ask"></p>
     <div class="prompt" id="prompt"></div>
     <div id="zone"></div>
     <div id="fb"></div>
   </div>
+  <div class="jokers" id="jokers">
+    <button class="joker" id="jHalf"><b>50/50</b><small>Élimine la moitié · −40 % de points</small></button>
+    <button class="joker" id="jTime"><b>+ Temps</b><small>Rallonge le chrono · −40 % de points</small></button>
+  </div>
   <div class="row"><button class="btn ghost" id="quit">Abandonner</button></div>
 </section>
 
+<!-- ───────────── fin de partie ───────────── -->
 <section id="end" class="card hidden">
-  <p class="ask" style="text-align:left" id="endCfg"></p>
+  <p class="kicker" id="endCfg"></p>
   <div class="big-score" id="endScore">0</div>
   <div id="endRec"></div>
   <div class="stats" id="endStats"></div>
-  <div class="row"><button class="btn big" id="again">Rejouer</button></div>
-  <div class="row"><button class="btn ghost" id="toMenu">Changer de défi</button></div>
-  <h3 style="margin-top:28px">À revoir</h3>
+  <div id="endGrid"></div>
+  <div class="row" id="endActions">
+    <button class="btn big" id="again">Rejouer</button>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="toMenu">Changer de défi</button>
+    <button class="btn ghost" id="endHome">Accueil</button>
+  </div>
+  <div id="endBadges"></div>
+  <h3 id="missTitle">À revoir</h3>
   <ul class="miss" id="miss"></ul>
 </section>
 
-<section id="board" class="card hidden">
-  <h2>Classement</h2>
-  <p class="lead">Points cumulés par profil sur ce navigateur.</p>
-  <table><thead><tr><th>#</th><th>Joueur</th><th class="r">Parties</th><th class="r">Meilleure série</th><th class="r">Points</th></tr></thead><tbody id="boardBody"></tbody></table>
-  <h3 style="margin-top:28px">Tes records</h3>
-  <table><thead><tr><th>Défi</th><th class="r">Record</th></tr></thead><tbody id="myRecs"></tbody></table>
-  <div class="row"><button class="btn" id="boardBack">Retour</button></div>
+<!-- ───────────── atlas ───────────── -->
+<section id="atlas" class="hidden">
+  <div class="card">
+    <p class="kicker">Atlas personnel</p>
+    <h2>Ta carte de maîtrise</h2>
+    <p class="lead" id="atlasLead">Chaque pays se colore selon tes réponses. Clique sur un drapeau pour sa fiche.</p>
+    <div class="legend">
+      <span><i class="lv3"></i>Maîtrisé</span><span><i class="lv2"></i>En progrès</span>
+      <span><i class="lv1"></i>Fragile</span><span><i class="lv0"></i>Jamais vu</span>
+    </div>
+    <div class="bars" id="atlasBars"></div>
+    <label class="f" for="atlasSearch">Rechercher</label>
+    <input class="t" id="atlasSearch" placeholder="Pays ou capitale" autocomplete="off">
+    <label class="f">Continent</label><div class="seg" id="atlasReg"></div>
+    <label class="f">Filtre</label><div class="seg" id="atlasLv"></div>
+  </div>
+  <div class="grid" id="atlasGrid"></div>
+</section>
+
+<!-- ───────────── profil ───────────── -->
+<section id="board" class="hidden">
+  <div class="card">
+    <p class="kicker">Profil</p>
+    <h2 id="boardName">Joueur</h2>
+    <div class="stats" id="boardStats"></div>
+    <h3>Badges</h3>
+    <div class="badges" id="badgeList"></div>
+  </div>
+
+  <div class="card">
+    <h3>Défi du jour</h3>
+    <p class="lead" id="dailyLead">Pas encore de défi joué.</p>
+    <div class="hist" id="dailyHist"></div>
+  </div>
+
+  <div class="card">
+    <h3>Classement de ce navigateur</h3>
+    <p class="note">Les profils de cet appareil uniquement. Pour comparer avec tes amis, partage ton résultat du défi du jour.</p>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Joueur</th><th class="r">Parties</th><th class="r">Série</th><th class="r">Points</th></tr></thead><tbody id="boardBody"></tbody></table></div>
+    <h3>Tes records</h3>
+    <div class="scroll"><table><thead><tr><th>Défi</th><th class="r">Record</th></tr></thead><tbody id="myRecs"></tbody></table></div>
+    <div class="row">
+      <button class="btn ghost" id="exportBtn">Exporter mon profil</button>
+      <button class="btn ghost" id="boardBack">Retour</button>
+    </div>
+  </div>
 </section>
 
 </main>
+
+<dialog id="fiche"><div id="ficheBody"></div><form method="dialog"><button class="btn ghost">Fermer</button></form></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
